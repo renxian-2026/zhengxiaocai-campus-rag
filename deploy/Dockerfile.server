@@ -1,0 +1,67 @@
+# ============================================================================
+#  郑财数字人 — 后端镜像（Spring Boot 4.1.0 / Java 17）
+#  多阶段构建：Maven 编译 → JRE 运行，产物镜像不含 Maven 与源码
+#
+#  ⚠️ 构建上下文必须是项目根目录（郑财数字人/），不是本文件所在的 deploy/
+#     由 docker-compose.yml 里的  context: ..  保证。
+# ============================================================================
+
+# ---------------------------- 阶段 1：构建 ----------------------------
+FROM maven:3.9-eclipse-temurin-17 AS build
+
+WORKDIR /build
+
+# 用阿里云镜像替换中央仓库（国内服务器必需，否则依赖下载极慢或中断）
+COPY deploy/maven-settings.xml /root/.m2/settings.xml
+
+# 关键：先只拷贝 pom.xml 单独预热依赖。
+# 这样以后只改 Java 代码时，Docker 会命中这一层缓存，不必重下依赖，
+# 镜像重建从「十几分钟」降到「一两分钟」。
+# 末尾 || true 是刻意加的：dependency:go-offline 偶尔会去解析用不到的插件而失败，
+# 这里是「尽力预热」，不该因为它失败就让整个构建挂掉 —— 下一步 package 会补齐剩余依赖。
+COPY server/pom.xml ./
+RUN mvn -B -s /root/.m2/settings.xml -DskipTests dependency:go-offline || true
+
+# 再拷贝源码并打包
+COPY server/src ./src
+RUN mvn -B -s /root/.m2/settings.xml -DskipTests clean package \
+ && cp target/*.jar /build/app.jar
+
+# ---------------------------- 阶段 2：运行 ----------------------------
+# 明确用 jammy（Ubuntu）基底：下面要用 apt-get 装中文字体。
+# 若不写清楚，万一上游把默认 tag 切到 alpine，apt-get 会直接失败。
+FROM eclipse-temurin:17-jre-jammy
+
+LABEL org.opencontainers.image.title="zhengcai-digital-human-server" \
+      org.opencontainers.image.description="RAG 校园智能问答助手后端"
+
+# TZ / LANG 与时区对齐 application.properties 里的 Asia/Shanghai
+ENV TZ=Asia/Shanghai \
+    LANG=C.UTF-8
+
+# fontconfig + fonts-noto-cjk 是必需项，不是可选项：
+# 项目的 VLM 图注功能会用 PDFBox 把 PDF 页面渲染成图片喂给视觉模型。
+# 基础 JRE 镜像不含中日韩字体，缺字体时中文会被渲染成方块，
+# 导致图注内容变成乱码且不会报错——属于最难排查的一类问题。
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      tzdata \
+      fontconfig \
+      fonts-noto-cjk \
+ && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
+ && echo $TZ > /etc/timezone \
+ && fc-cache -f \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 上传目录（由 compose 挂载持久化，路径与 APP_UPLOAD_ROOT 保持一致）
+RUN mkdir -p /data/uploads
+
+COPY --from=build /build/app.jar /app/app.jar
+
+EXPOSE 8000
+
+# JVM 内存参数不写死在这里，改由 compose 的 JAVA_TOOL_OPTIONS 注入，
+# 便于按服务器规格（4G / 8G）调整而无需重新构建镜像。
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

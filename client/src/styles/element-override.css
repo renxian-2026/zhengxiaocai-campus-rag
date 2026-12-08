@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Element Plus 令牌覆写
+   Element Plus 3.x 原生支持 CSS 变量，这里把它的调色板接到本项目的设计令牌上，
+   因此无需 SCSS 编译链，也不需要 !important。
+   加载顺序：element-plus/dist/index.css 之后引入本文件。
+   ========================================================================== */
+
+:root {
+  /* ---- 主色（郑财蓝）及其明暗变体 ---- */
+  --el-color-primary: #2B5EA7;
+  --el-color-primary-light-3: #6B8EC1;
+  --el-color-primary-light-5: #95AFD3;
+  --el-color-primary-light-7: #BFD0E5;
+  --el-color-primary-light-8: #D5DFED;
+  --el-color-primary-light-9: #EAEFF6;
+  --el-color-primary-dark-2: #224B86;
+
+  /* ---- 语义色 ---- */
+  --el-color-success: #7CB342;
+  --el-color-success-light-3: #A3CA7B;
+  --el-color-success-light-5: #BED9A1;
+  --el-color-success-light-7: #D8E8C6;
+  --el-color-success-light-8: #E5F0D9;
+  --el-color-success-light-9: #F2F7EC;
+  --el-color-success-dark-2: #638F35;
+
+  --el-color-warning: #E8A33D;
+  --el-color-warning-light-3: #EFBF77;
+  --el-color-warning-light-5: #F4D19E;
+  --el-color-warning-light-7: #F8E3C5;
+  --el-color-warning-light-8: #FAEDD8;
+  --el-color-warning-light-9: #FDF6EC;
+  --el-color-warning-dark-2: #BA8231;
+
+  --el-color-danger: #D9534F;
+  --el-color-danger-light-3: #E48784;
+  --el-color-danger-light-5: #ECA9A7;
+  --el-color-danger-light-7: #F4CBCA;
+  --el-color-danger-light-8: #F7DDDC;
+  --el-color-danger-light-9: #FBEEED;
+  --el-color-danger-dark-2: #AE423F;
+
+  --el-color-error: #D9534F;
+  --el-color-error-light-3: #E48784;
+  --el-color-error-light-5: #ECA9A7;
+  --el-color-error-light-7: #F4CBCA;
+  --el-color-error-light-8: #F7DDDC;
+  --el-color-error-light-9: #FBEEED;
+  --el-color-error-dark-2: #AE423F;
+
+  --el-color-info: #5B7FA6;
+  --el-color-info-light-3: #8CA5C1;
+  --el-color-info-light-5: #ADBFD3;
+  --el-color-info-light-7: #CED9E4;
+  --el-color-info-light-8: #DEE5ED;
+  --el-color-info-light-9: #EFF2F6;
+  --el-color-info-dark-2: #496685;
+
+  /* ---- 文字 ---- */
+  --el-text-color-primary: #1B3A63;
+  --el-text-color-regular: #3C4A63;
+  --el-text-color-secondary: #6B7C99;
+  --el-text-color-placeholder: #A3AFC4;
+  --el-text-color-disabled: #B9C3D2;
+
+  /* ---- 边框与填充 ---- */
+  --el-border-color: #E3E9F2;
+  --el-border-color-light: #EEF2F7;
+  --el-border-color-lighter: #F2F6FA;
+  --el-border-color-extra-light: #F6F9FC;
+  --el-fill-color: #F7F9FC;
+  --el-fill-color-light: #F7F9FC;
+  --el-fill-color-lighter: #FAFCFE;
+  --el-fill-color-blank: #FFFFFF;
+  --el-bg-color: #FFFFFF;
+  --el-bg-color-page: #F6F3E9;
+  --el-bg-color-overlay: #FFFFFF;
+
+  /* ---- 形状（统一目前 12/14/24 三种圆角） ---- */
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 6px;
+  --el-border-radius-round: 999px;
+
+  /* ---- 阴影 ---- */
+  --el-box-shadow-light: 0 1px 2px rgba(27, 58, 99, .06);
+  --el-box-shadow: 0 4px 16px rgba(27, 58, 99, .08);
+  --el-box-shadow-dark: 0 12px 32px rgba(27, 58, 99, .12);
+
+  --el-font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+/* ==========================================================================
+   暗色主题映射
+   ========================================================================== */
+[data-theme="dark"] {
+  --el-color-primary: #6A9BE0;
+  --el-color-primary-light-3: #4E7AB8;
+  --el-color-primary-light-5: #3A5C8C;
+  --el-color-primary-light-7: #2A4460;
+  --el-color-primary-light-8: #22354D;
+  --el-color-primary-light-9: #1C2B3E;
+  --el-color-primary-dark-2: #82ACE8;
+
+  --el-color-success: #8CC94F;
+  --el-color-warning: #E8A33D;
+  --el-color-danger: #E06B67;
+  --el-color-error: #E06B67;
+  --el-color-info: #7E9ABF;
+
+  --el-text-color-primary: #E6EDF5;
+  --el-text-color-regular: #C7D3E2;
+  --el-text-color-secondary: #93A4BC;
+  --el-text-color-placeholder: #6C7E97;
+  --el-text-color-disabled: #556377;
+
+  --el-border-color: rgba(255, 255, 255, .14);
+  --el-border-color-light: rgba(255, 255, 255, .10);
+  --el-border-color-lighter: rgba(255, 255, 255, .08);
+  --el-border-color-extra-light: rgba(255, 255, 255, .05);
+  --el-fill-color: #202D3E;
+  --el-fill-color-light: #202D3E;
+  --el-fill-color-lighter: #1E2A3A;
+  --el-fill-color-blank: #1A2634;
+  --el-bg-color: #1A2634;
+  --el-bg-color-page: #111A26;
+  --el-bg-color-overlay: #1F2C3D;
+
+  --el-box-shadow-light: 0 1px 2px rgba(0, 0, 0, .30);
+  --el-box-shadow: 0 4px 16px rgba(0, 0, 0, .36);
+  --el-box-shadow-dark: 0 12px 32px rgba(0, 0, 0, .48);
+}
+
+/* ==========================================================================
+   细节统一
+   ========================================================================== */
+
+/* 表头改用浅色底 + 深蓝字，替代默认灰底 */
+.el-table th.el-table__cell {
+  background: var(--el-fill-color-light) !important;
+  color: var(--font-title);
+  font-weight: 600;
+}
+.el-table { --el-table-border-color: var(--el-border-color-light); }
+.el-table td.el-table__cell, .el-table th.el-table__cell { padding: 10px 0; }
+
+/* 按钮：主按钮用品牌色实心 + 轻微投影，默认按钮描边更清晰 */
+.el-button--primary {
+  box-shadow: 0 1px 3px rgba(43, 94, 167, .24);
+}
+.el-button--primary:hover { box-shadow: 0 3px 10px rgba(43, 94, 167, .30); }
+
+/* 卡片 / 弹窗圆角与阴影统一 */
+.el-card { border-radius: var(--el-border-radius-base); border-color: var(--el-border-color-light); }
+.el-dialog { border-radius: var(--el-border-radius-base); }
+.el-drawer { --el-drawer-padding-primary: 20px; }
+
+/* 分页器居中偏右、紧凑 */
+.el-pagination { --el-pagination-font-size: 13px; }
+
+/* 标签页选中下划线用品牌色（默认已是 primary，仅统一粗细） */
+.el-tabs__active-bar { height: 2px; }
+
+/* 输入框聚焦环 */
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--el-color-primary) inset, 0 0 0 3px var(--el-color-primary-light-9) !important;
+}

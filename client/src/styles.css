@@ -1,0 +1,191 @@
+/* ==========================================================================
+   设计令牌（Design Tokens）— 全站唯一色源
+   品牌层取自已定稿的《郑小财 IP 形象设计方案 v2》，禁止在组件内再写死品牌色值。
+   改主题 = 改这一个文件。
+   ========================================================================== */
+:root {
+  /* ---- 品牌层：郑小财 IP 五色 ---- */
+  --brand-blue: #2B5EA7;          /* 郑财蓝 · 主色 */
+  --brand-blue-hover: #244F8C;
+  --brand-blue-active: #1D4275;
+  --brand-blue-soft: #E9F1FB;
+  --brand-green: #7CB342;         /* 萌芽绿 · 成功/在线 */
+  --brand-green-soft: #EEF6E4;
+  --brand-gold: #F2C94C;          /* 财金 · 仅点缀（≤5%） */
+  --brand-gold-soft: #FDF6E0;
+  --brand-cream: #F6F3E9;         /* 米白 · 页面底 */
+  --brand-ink: #1B3A63;           /* 深蓝 · 标题/深色面 */
+
+  /* ---- 语义层：由品牌层派生，组件只引用这一层 ---- */
+  --color-primary: var(--brand-blue);
+  --color-primary-hover: var(--brand-blue-hover);
+  --color-primary-active: var(--brand-blue-active);
+  --color-primary-soft: var(--brand-blue-soft);
+  --color-success: var(--brand-green);
+  --color-success-soft: var(--brand-green-soft);
+  --color-warning: #E8A33D;
+  --color-warning-soft: #FDF3E4;
+  --color-danger: #D9534F;
+  --color-danger-soft: #FCEDEC;
+  --color-info: #5B7FA6;
+  --color-info-soft: #EEF2F7;
+
+  /* ---- 面与线 ---- */
+  --bg-page: var(--brand-cream);
+  --bg-card: #FFFFFF;
+  --bg-muted: #F7F9FC;
+  --bg-hover: #F1F6FB;
+  --bg-sidebar: var(--brand-ink);
+  --border-color: #E3E9F2;
+  --border-color-light: #EEF2F7;
+
+  /* ---- 文字 ---- */
+  --font-title: var(--brand-ink);
+  --font-body: #3C4A63;
+  --font-secondary: #6B7C99;
+  --font-placeholder: #A3AFC4;
+  --font-on-primary: #FFFFFF;
+
+  /* ---- 形状 ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ---- 阴影 ---- */
+  --shadow-1: 0 1px 2px rgba(27, 58, 99, .06);
+  --shadow-2: 0 4px 16px rgba(27, 58, 99, .08);
+  --shadow-3: 0 12px 32px rgba(27, 58, 99, .12);
+
+  /* ---- 间距 ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* ---- 布局常量 ---- */
+  --sidebar-w: 232px;
+  --sidebar-w-collapsed: 64px;
+  --header-h: 58px;
+}
+
+/* ==========================================================================
+   暗色主题：仅覆盖同名令牌，组件样式无需改动
+   ========================================================================== */
+[data-theme="dark"] {
+  --brand-blue: #6A9BE0;
+  --brand-blue-hover: #82ACE8;
+  --brand-blue-active: #5A8BD0;
+  --brand-blue-soft: #22354D;
+  --brand-green: #8CC94F;
+  --brand-green-soft: #25351C;
+  --brand-gold: #F2C94C;
+  --brand-gold-soft: #3A321A;
+  --brand-cream: #111A26;
+  --brand-ink: #0C1420;
+
+  --bg-page: #111A26;
+  --bg-card: #1A2634;
+  --bg-muted: #202D3E;
+  --bg-hover: #24334A;
+  --bg-sidebar: #0C1420;
+  --border-color: rgba(255, 255, 255, .14);
+  --border-color-light: rgba(255, 255, 255, .08);
+
+  --font-title: #E6EDF5;
+  --font-body: #C7D3E2;
+  --font-secondary: #93A4BC;
+  --font-placeholder: #6C7E97;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .30);
+  --shadow-2: 0 4px 16px rgba(0, 0, 0, .36);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, .48);
+}
+
+/* ==========================================================================
+   基础
+   ========================================================================== */
+* { box-sizing: border-box; }
+html, body, #app {
+  margin: 0; padding: 0; height: 100%;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: var(--font-body);
+  background: var(--bg-page);
+}
+a { text-decoration: none; color: inherit; }
+.el-table { width: 100% !important; }
+
+/* 键盘可达性：统一焦点环 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+button:focus:not(:focus-visible) { outline: none; }
+
+/* 滚动条（品牌化） */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--font-placeholder); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ==========================================================================
+   通用工具类（全站复用，一律走令牌）
+   ========================================================================== */
+.page-card {
+  background: var(--bg-card);
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  border: 1px solid var(--border-color-light);
+}
+.toolbar { display: flex; gap: var(--space-3); margin-bottom: var(--space-4); flex-wrap: wrap; align-items: center; }
+.pager { margin-top: var(--space-4); display: flex; justify-content: flex-end; }
+
+/* 页面主标题（各内页统一） */
+.page-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-4); gap: var(--space-3); flex-wrap: wrap;
+}
+.page-head .title { font-size: 18px; font-weight: 600; color: var(--font-title); letter-spacing: .2px; }
+.page-head .subtitle { margin-top: 4px; font-size: 13px; color: var(--font-secondary); }
+
+/* 状态三态：空 / 骨架 / 失败 */
+.state-empty { padding: 48px 16px; text-align: center; color: var(--font-secondary); }
+.state-empty .icon {
+  width: 72px; height: 72px; margin: 0 auto 14px;
+  border-radius: 50%; background: var(--color-primary-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; color: var(--color-primary);
+}
+.state-empty .title { font-size: 15px; font-weight: 600; color: var(--font-title); margin-bottom: 6px; }
+.state-empty .desc { font-size: 13px; color: var(--font-secondary); }
+.state-empty .el-button { margin-top: 16px; }
+
+.skeleton-line {
+  height: 14px; border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--bg-muted) 25%, var(--bg-hover) 37%, var(--bg-muted) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shine 1.4s ease infinite;
+}
+@keyframes skeleton-shine {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* 品牌徽标 / 胶囊 */
+.brand-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: var(--radius-pill);
+  font-size: 12px; background: var(--color-primary-soft); color: var(--color-primary);
+}
+
+/* 尊重用户的减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

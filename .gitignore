@@ -1,0 +1,47 @@
+# ---------- 依赖 ----------
+node_modules/
+.vite/
+
+# ---------- 构建产物 ----------
+dist/
+target/
+*.class
+*.jar
+*.war
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 运行时数据 ----------
+uploads/
+upload/
+data/uploads/
+logs/
+*.log
+
+# ---------- 本地配置与密钥 ----------
+.env
+application-local.properties
+application-prod.properties
+*.local
+*.pem
+*.key
+
+# ---------- 大体积素材（模型/视频请从 Release 或网盘获取） ----------
+*.vrm
+*.mp4
+*.mov
+*.zip
+
+# ---------- 工具缓存 ----------
+.playwright-cli/
+.workbuddy/
