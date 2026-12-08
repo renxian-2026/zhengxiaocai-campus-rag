@@ -10,7 +10,7 @@
 ![Docker](https://img.shields.io/badge/Docker%20Compose-ready-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-![问答界面与来源溯源](docs/screenshot-2.jpg)
+![智能问答主页](docs/screenshots/02-chat-home.png)
 
 ## 这个项目要解决什么问题
 
@@ -30,7 +30,15 @@
 - **权限分离**：JWT 鉴权（24h），学生端问答与管理员后台各自独立路由，后台含知识库管理、问答记录、常见问题、公告、操作日志等模块
 - **一键部署**：`docker compose` 拉起 MySQL 8 + Redis Stack + 后端 + Nginx 前端四个服务，只有 Web 对外暴露端口
 
-![后台知识库管理](docs/screenshot-4.jpg)
+## 界面预览
+
+学生端与运营后台共用同一套设计语言：郑财蓝 `#2B5EA7` + 米白底，支持浅色 / 深色主题一键切换。以下均为前端实际运行截图，点击可看大图。
+
+| 学生登录 | 管理员登录 | 深色主题 |
+| :---: | :---: | :---: |
+| [![学生登录](docs/screenshots/01-login-student.png)](docs/screenshots/01-login-student.png) | [![管理员登录](docs/screenshots/03-login-admin.png)](docs/screenshots/03-login-admin.png) | [![深色主题](docs/screenshots/04-login-dark.png)](docs/screenshots/04-login-dark.png) |
+
+首页采用三分栏布局：左侧会话列表，中间为对话区与按分类（图书馆 / 生活服务 / 校园卡 / 教务）组织的引导问题，右侧是 3D 数字人面板——未放入 VRM 模型时降级为静态形象，其余功能不受影响。输入框支持 Enter 发送、Shift+Enter 换行，并带语音输入与答案朗读。
 
 ## 系统架构
 
